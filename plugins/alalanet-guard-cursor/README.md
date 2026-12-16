@@ -24,6 +24,8 @@ agent to confirm with you. If you agree, run the command yourself.
   Windows script also skip a bare newline inside a word; the sh script reads a bare newline as a space;
 - a word starts at the start of the line or after a space, a quote, a backtick, `/`, `\` or one of `;&|()<>{},=`, so
   a path counts (`C:\Program Files\nodejs\npx.cmd`, `/usr/local/bin/npm`);
+- a word also starts right after `/c`, `/k` or `/r`, as cmd.exe takes a command glued to them (`cmd /cnpm i x`).
+  So a path whose last part is one of these letters and a program counts too (`/usr/bin/cnpm`, `/opt/knpx`);
 - it ends at the end of the line or before a space, a quote, a backtick or one of `;&|()<>{},=:@`, optionally after
   `.cmd`, `.exe`, `.bat` or `.ps1` in any case (so `npm-run-all`, `npmx` and `npm.js` do not count);
 - `claude`, `codex` or `gemini` and `mcp` may be separated by spaces, quotes or backslashes;

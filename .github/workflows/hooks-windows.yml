@@ -5,6 +5,7 @@
 #   never run (tests/windows-hooks.ps1).
 # - ubuntu-latest, as a control: node --test tests/agent-plugin.test.mjs (the POSIX forms under the shells present, and pwsh) and
 #   shellcheck of the POSIX forms.
+#   The same job runs tests/cursor-pattern.test.mjs: the Cursor guard's gate, the sh and pwsh scripts.
 # Nothing is downloaded but this repository; no secrets.
 name: hooks-windows
 
@@ -13,11 +14,13 @@ on:
     branches: [main, agent-plugin]
     paths:
       - plugins/alalanet-guard/**
+      - plugins/alalanet-guard-cursor/**
       - tests/**
       - .github/workflows/hooks-windows.yml
   pull_request:
     paths:
       - plugins/alalanet-guard/**
+      - plugins/alalanet-guard-cursor/**
       - tests/**
       - .github/workflows/hooks-windows.yml
 
@@ -46,7 +49,7 @@ jobs:
       - name: POSIX and pwsh forms (node --test)
         env:
           AGENT_PLUGINS_SCHEMAS: skip # the schemas are checked where they can be fetched; this job downloads nothing
-        run: node --test tests/agent-plugin.test.mjs
+        run: node --test tests/agent-plugin.test.mjs tests/cursor-pattern.test.mjs
       - name: shellcheck of the POSIX forms
         run: |
           node tests/extract-posix-hooks.mjs "$RUNNER_TEMP/hooks"

@@ -5,7 +5,8 @@
 # typed and nothing else, to alalanet's install check when a word in it names a program alalanet reads: npm, pnpm,
 # yarn, bun, npx, bunx, pnpx, pip, pip3, pipx, uv, uvx, deno, skills, clawhub, openclaw; claude, codex or gemini
 # followed by mcp; or the options --install-extension and --add-mcp. Words are read case-insensitively, with quotes
-# and backslashes (also a backslash-newline) ignored, and may be a path (C:\nodejs\npx.cmd); a line with ANSI-C
+# and backslashes (also a backslash-newline) ignored, and may be a path (C:\nodejs\npx.cmd) or glued to cmd.exe's
+# /c, /k or /r (cmd /cnpm; so a path like /usr/bin/cnpm is sent too); a line with ANSI-C
 # quoting ($'\...') is sent whatever it names. The pattern is scripts/pattern.txt, the same text
 # as the matcher in hooks/hooks.json. alalanet decides; this filter only keeps other commands on the machine.
 # It prints Cursor's answer on stdout:
@@ -18,7 +19,7 @@
 #
 # Needs only sh, sed, awk, tr, grep, wc and curl. Source: https://github.com/alalanet/skills (MIT-0).
 
-VERSION=1.1.0
+VERSION=1.1.1
 API=${ALALANET_API:-https://alalanet.com}
 API=${API%/}
 MAX_ANSWER=65536
